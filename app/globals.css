@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-espresso: #16130f;
+  --color-espresso-2: #1e1a15;
+  --color-cream: #f7f1e6;
+  --color-amber: #e8a33d;
+  --color-chili: #d8402e;
+  --color-olive: #6b7357;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-espresso);
+}
+
+/* Respect prefers-reduced-motion as a hard safety net beneath the
+   framer-motion / Lenis feature gates used throughout the app. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
